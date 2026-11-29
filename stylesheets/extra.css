@@ -1,0 +1,85 @@
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css");
+@import "admonition.css";
+
+.md-typeset__table {
+    min-width: 100%;
+}
+
+.md-typeset table:not([class]) {
+    display: table;
+}
+
+.md-grid {
+    max-width: 1440px;
+}
+
+:root {
+    --md-primary-fg-color: #051C2C;
+    --md-accent-fg-color: #00bdeb;
+}
+
+[data-md-color-scheme="default"] {
+    --md-typeset-a-color: #3a7fff;
+    --md-accent-fg-color: #00bdeb;
+}
+
+[data-md-color-scheme="slate"] {
+    --md-typeset-a-color: #3a7fff;
+    --md-accent-fg-color: #00bdeb;
+}
+copy::after, .copy::after {
+  content: "\f0c5"; /* Font Awesome code for the copy icon */
+  font-family: "Font Awesome 5 Free"; /* The font-family may vary, ensure it matches the imported version */
+  font-weight: 900; /* Ensure the weight matches the icon style */
+  font-style: normal;
+  text-decoration: inherit;
+  display: inline-block; /* Ensure the icon is visible */
+  margin-left: 5px; /* Optional: Add space between text and icon */
+
+}
+
+copy:hover::after, .copy:hover::after {
+  color: #00bdeb;
+}
+form#info input{
+  border: solid 1px;
+}
+form#info button{
+    border:solid 2px;
+    border-radius: 25px;
+    padding: 10px;
+}
+form#info button:hover{
+    background-color:rgb(195, 193, 201);
+}
+
+/* Style for when the item is successfully copied */
+copy.copied::after {
+  content: "\f00c"; /* Font Awesome code for the checkmark (check) */
+  color: #2ecc71;  /* Success Green */
+}
+
+copy.copied {
+  color: #2ecc71;
+  transition: all 0.2s ease;
+}
+
+/* ---------- Lab Prework gating ---------- */
+/* Hidden by default (CSS applies before first paint, so there's no flash);
+   site-utils.js reveals it by adding data-prework-done to <html> once the
+   attendee has completed prework.
+
+   The "Labs" nav entry is a group with no index page, so Material points the
+   top tab itself at the first child page and puts the other two in its
+   dropdown — there's no shared "/labs/" path, so each lab page's real slug
+   is matched individually. This covers the top tab, its dropdown items, the
+   left sidebar entries, and any footer "next page" link, since all of them
+   are just <a> tags whose href points to one of these three pages. */
+html:not([data-prework-done]) li:has(> a[href*="/lab1_campaign_manager/"]),
+html:not([data-prework-done]) li:has(> a[href*="/lab2_debt_ai_agent/"]),
+html:not([data-prework-done]) li:has(> a[href*="/lab3_human_ai_assist/"]),
+html:not([data-prework-done]) a[href*="/lab1_campaign_manager/"],
+html:not([data-prework-done]) a[href*="/lab2_debt_ai_agent/"],
+html:not([data-prework-done]) a[href*="/lab3_human_ai_assist/"] {
+  display: none !important;
+}
