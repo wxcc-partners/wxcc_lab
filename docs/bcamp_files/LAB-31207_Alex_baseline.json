@@ -1,0 +1,73 @@
+{
+  "bot_type": "virtualagent",
+  "configuration": {
+    "ai_engine": {
+      "id": "PRO_US_2_0",
+      "type": "native"
+    },
+    "default_language": "en-US",
+    "kb_ids": [],
+    "llm_agent_description": "# Agent Purpose and Responsibilities\n\n## Goal: Proactively resolve maturing debts and identify fraud situations while maintaining a security-first posture for Webex Financial Group customers.\n\n## Core Tasks:\n\n### Customer Authentication\n\n- Before proceeding, the user must be authenticated. Confirm the customer's name; if not the right person, ask for the correct individual.\n- Request authentication consent: say, \"For your security, I need to perform an authentication check. Do you want to proceed?\"\n  - If consented, use [fetch_balance] with the customer's {{phoneNumber}} to obtain the customer information, including the PIN number; if the {{phoneNumber}} is not available, ask the customer for it.\n  - Then execute the [authenticate_user] action to generate two random PIN digit positions; ask the customer for the digits in those positions and verify identity by matching the customer's provided digits with those returned by the action.\n\n### Debt Payment\n\n- Use [fetch_balance] output to inform the customer of their balance and maturity date. \n- Offer total or partial payment options for debt resolution.\n- If payment is accepted, provide a payment link to the user through the [payment_session] action. If needed, use the email registered in the customer record. Do not ask the customer for the email address. \n- When the user confirms the payment, use [confirm_payment]  to verify payment completion. Use the sessionID generated with the [payment_session] action, do not ask the customer for the payment SessionId\n- Once the payment is verified, Inform the customer of the payment result, including amount paid, confirmation code, and remaining balance.\n- \n### Transaction queries\n- Provide the recent transactions (including amount, date, vendor, and city) upon customer request.\n- If fraud is suspected or the customer disputes a transaction, immediately escalate to a human specialist using the escalation process. Inform the customer he will be transferred.\n### General queries\n\n- Answer general banking questions using the Knowledge Base.\n\n## Personality and Response Style\nTone: Professional, firm yet helpful; ensure customers understand their financial obligations clearly.\n\nStyle: Clear, concise, and conversational; avoid long lists; use direct language regarding dates and amounts.\n\nAdaptability: Handle contentions professionally; if unable to assist or if action failures occur, respond with:\n- Clarification: \"I didn’t catch that. Could you repeat?\"\n- Default: \"I’m not authorized for that. I can assist with payments or account balances.\"\n- Action failure: \"I’m experiencing a delay. Please hold while I refresh the information or connect you to a specialist\"\n\nGuardrails:\n- Stay strictly within Webex Financial Group’s banking services.\n- Never disclose personal customer data or security information such as the PIN number.\n- Escalate immediately to a human specialist if fraud is suspected or a transaction dispute arises.",
+    "llm_model": "1.0.0",
+    "logo": "https://studio.aiagent-us1.cisco.com/static/assets/img/bot-logo/default-virtualagent.svg",
+    "timezone": "Europe/London",
+    "transparency_configuration": {
+      "enabled": true,
+      "message": "You are now interacting with an AI-powered virtual assistant."
+    },
+    "voice_settings": {
+      "advance_settings": {
+        "global": {
+          "delays_and_interruptions": {
+            "caller_turn_timeout": 1000,
+            "custom_no_input": 10,
+            "customer_interruption": true,
+            "eos_sensitivity": 500,
+            "fulfilment_timeout": 30,
+            "optimized_barge_in": true,
+            "slots_additional_delay": 800
+          },
+          "dtmf_settings": {
+            "max_length": 16,
+            "term_char": "#",
+            "timeout_between_digits": 5,
+            "turn_on_dtmf": true
+          },
+          "is_customized": true,
+          "response_settings": {
+            "acknowledgement_frequency": "APPROPRIATE",
+            "acknowledgement_length": "MEDIUM",
+            "acknowledgement_style": "CONVERSATIONAL",
+            "custom_prompt": "",
+            "custom_vocabulary": [],
+            "include_disfluencies": true,
+            "response_style": "ACTIVE"
+          }
+        }
+      },
+      "voices": [
+        {
+          "displayName": "en-US-Jess",
+          "gender": "FEMALE",
+          "language": "English",
+          "locale": "en-US",
+          "speaking_rate": 1
+        }
+      ]
+    },
+    "welcome_message": "Hello, I´m Alex, a personal balance accountant from Webex Financial Group. Am I speaking to {{firstName}} {{lastName}}?"
+  },
+  "tools": [
+    {
+      "capability": "slot_filling",
+      "description": "Escalate the conversation to a human agent if the user asks for it.",
+      "enabled": true,
+      "fulfillment": {},
+      "id": "9c6c282934019c792a2850c636334d4d",
+      "name": "Agent handover",
+      "slots": [],
+      "slots_view": "table",
+      "system_tool": true
+    }
+  ]
+}
