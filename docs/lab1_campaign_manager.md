@@ -70,9 +70,9 @@ Even we won't use any agent to run the IVR campaign, the creation of a **team or
 
     ???+ inline vidcast "Create a team"
         <video controls width="600">
-        <source src="/LAB-31207/assets/create_team.mp4" type="video/mp4">
+        <source src="/wxcc_lab/assets/create_team.mp4" type="video/mp4">
         </video>
-        <p><a href="/LAB-31207/assets/create_team.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
+        <p><a href="/wxcc_lab/assets/create_team.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
 
       1. In Collaboration Control Hub, navigate to **Contact Center** → **Teams**.
       2. Click **Create a team** and fill in the following:
@@ -99,9 +99,9 @@ After creating your team, we will enable and configure the contact center agent.
 
     ???+ inline vidcast "Enable and configure contact center agent"
         <video controls width="600">
-        <source src="/LAB-31207/assets/lab1_enable_cc_user.mp4" type="video/mp4">
+        <source src="/wxcc_lab/assets/lab1_enable_cc_user.mp4" type="video/mp4">
         </video>
-        <p><a href="/LAB-31207/assets/lab1_enable_cc_user.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
+        <p><a href="/wxcc_lab/assets/lab1_enable_cc_user.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
 
       1. In Collaboration Control Hub, navigate to **Contact Center** → **Contact Center Users**.
       2. Click on the **agent** user that belong to your pod number and fill in the following:
@@ -125,9 +125,9 @@ The outdial queue is what connects your outbound campaign to the agent pool. It 
 
     ???+ inline vidcast "Enable and configure contact center agent"
         <video controls width="600">
-        <source src="/LAB-31207/assets/lab1_outdial_queue.mp4" type="video/mp4">
+        <source src="/wxcc_lab/assets/lab1_outdial_queue.mp4" type="video/mp4">
         </video>
-        <p><a href="/LAB-31207/assets/lab1_outdial_queue.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
+        <p><a href="/wxcc_lab/assets/lab1_outdial_queue.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
 
     1. In Collaboration Control Hub, navigate to **Contact Center** → **Queues**.
     2. Click **Create a queue** and configure:
@@ -373,9 +373,9 @@ The Entry Point (Channel) is the outbound telephony channel that ties together t
 
     ???+ inline vidcast "Create Outdial Entry Point (aka channel)"
         <video controls width="600">
-        <source src="/LAB-31207/assets/lab1_EP_Creation.mp4" type="video/mp4">
+        <source src="/wxcc_lab/assets/lab1_EP_Creation.mp4" type="video/mp4">
         </video>
-        <p><a href="/LAB-31207/assets/lab1_EP_Creation.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
+        <p><a href="/wxcc_lab/assets/lab1_EP_Creation.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
 
     1. In Collaboration Control Hub, navigate to **Contact Center** → **Channels**.
     2. Click **Create a channel** and configure:

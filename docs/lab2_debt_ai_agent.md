@@ -59,9 +59,9 @@ The fastest path for a 4-hour lab is to import a baseline agent and review the i
 
     ???+ inline vidcast "Import Alex AI Agent"
         <video controls width="600">
-        <source src="/LAB-31207/assets/lab2_p21_vid1.mp4" type="video/mp4">
+        <source src="/wxcc_lab/assets/lab2_p21_vid1.mp4" type="video/mp4">
         </video>
-        <p><a href="/LAB-31207/assets/lab2_p21_vid1.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
+        <p><a href="/wxcc_lab/assets/lab2_p21_vid1.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
 
     
 
@@ -184,9 +184,9 @@ In this lab, we will use just *File* ingestion.
 
     ???+ inline end vidcast "Check Knowledge Base"
         <video controls width="600">
-        <source src="/LAB-31207/assets/lab2_p22_vid1.mp4" type="video/mp4">
+        <source src="/wxcc_lab/assets/lab2_p22_vid1.mp4" type="video/mp4">
         </video>
-        <p><a href="/LAB-31207/assets/lab2_p22_vid1.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
+        <p><a href="/wxcc_lab/assets/lab2_p22_vid1.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
 
     1. Click on the **Knowledge** icon in the left navigation bar of your AI Agent Studio (the *disk array* icon)
     2. You will see the pre-built *Webex Bank Knowledge Base*. Click on it
@@ -195,9 +195,9 @@ In this lab, we will use just *File* ingestion.
 
     ???+ inline vidcast "Configure Knowledge Base in the AI Agent"
         <video controls width="600">
-        <source src="/LAB-31207/assets/lab2_p22_vid2.mp4" type="video/mp4">
+        <source src="/wxcc_lab/assets/lab2_p22_vid2.mp4" type="video/mp4">
         </video>
-        <p><a href="/LAB-31207/assets/lab2_p22_vid2.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
+        <p><a href="/wxcc_lab/assets/lab2_p22_vid2.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
 
     Now you will associate this Knowledge Base to your AI Agent.
     
@@ -431,9 +431,9 @@ At the end of Lab 1, the outbound call routes to the `PODXX_AI_Agent_DebtCollect
 
     ???+ inline vidcast "Connect Alex to the Outbound Call"
         <video controls width="600">
-        <source src="/LAB-31207/assets/lab2_p25_vid1.mp4" type="video/mp4">
+        <source src="/wxcc_lab/assets/lab2_p25_vid1.mp4" type="video/mp4">
         </video>
-        <p><a href="/LAB-31207/assets/lab2_p25_vid1.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
+        <p><a href="/wxcc_lab/assets/lab2_p25_vid1.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
 
     1. Go to **Collaboration Control Hub** > **Contact Center** > **Flows**.
     2. Open the <copy>`PODXX_AI_Agent_DebtCollection`</copy> flow.
