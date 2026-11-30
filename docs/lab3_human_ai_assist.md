@@ -1,8 +1,8 @@
-# Lab 3 - Real-Time Assist
+# Lab 2 - Real-Time Assist
 
 ## Lab Purpose
 
-In Lab 2, you connected the outbound campaign to Alex, a Webex AI Agent. In this lab, you will add a human-assist path using **Webex Contact Center AI Assistant**, **Real-Time Transcription**, **Generated Summaries**, and **Real-Time Assist**.
+In Lab 1, you connected your POD's inbound number to Alex, a Webex AI Agent. In this lab, you will add a human-assist path using **Webex Contact Center AI Assistant**, **Real-Time Transcription**, **Generated Summaries**, and **Real-Time Assist**.
 
 This lab focuses on building the human-assist path and validating that the human agent receives useful guidance and can run the approved fraud-resolution actions during a live call.
 
@@ -14,7 +14,6 @@ This lab focuses on building the human-assist path and validating that the human
     - Create a fraud Knowledge Base, then create a Real-Time Assist skill and configure its fulfillment actions.
     - Assign the skill to the Fraud Queue.
     - Create and assign a custom generated-summary template.
-    - Update the routing flow on the POD-specific inbound entry point for direct testing.
     - Validate transcript, summary, and guidance during a human escalation scenario.
 
 ???+ challenge "Lab Outcome"
@@ -26,7 +25,7 @@ This lab focuses on building the human-assist path and validating that the human
 
 In order to complete this lab, you must have:
 
-* [x] Completed [Lab 2 - AI Agent](lab2_debt_ai_agent.md).
+* [x] Completed [Lab 1 - AI Agent](lab2_debt_ai_agent.md).
 * [x] The AI Assistant features have been enabled for the shared lab tenant.
 * [x] The `fetch_transactions` and `open_case` Webex Connect flows are available in the lab tenant.
 
@@ -35,17 +34,17 @@ In order to complete this lab, you must have:
 In this lab you will perform the following tasks:
 
 1. Configure Alex to transfer fraud scenarios with context.
-2. Configure the Fraud Queue and complete the handoff, transcription, and inbound test-path changes in Flow Designer.
+2. Create the team, enable your agent, configure the Fraud Queue, and complete the handoff and transcription changes in Flow Designer.
 3. Create a fraud Knowledge Base, then create the Real-Time Assist skill and configure its fulfillment actions.
 4. Assign the skill to the queue.
 5. Create and assign a custom generated-summary template.
-6. Configure the inbound test path, update the pre-created inbound entry point, and test the assisted handoff.
+6. Place an inbound call and test the assisted handoff.
 
 ---
 
-## Lab 3.1 - Configure the Fraud Transfer
+## Lab 1.1 - Configure the Fraud Transfer
 
-Lab 2 leaves the **Escalated** outcome on a temporary path. Create a native transfer action so Alex can hand the fraud scenario to a human agent with the relevant context.
+Lab 1 leaves the **Escalated** outcome on a temporary path. Create a native transfer action so Alex can hand the fraud scenario to a human agent with the relevant context.
 
 ???+ webex "Create the Transfer Action"
     1. Open Alex in **Webex AI Agent Studio** and select the **Actions** tab.
@@ -83,9 +82,36 @@ Lab 2 leaves the **Escalated** outcome on a temporary path. Create a native tran
 
 ---
 
-## Lab 3.2 - Create the Fraud Queue and Route the Handoff
+## Lab 1.2 - Create the Fraud Queue and Route the Handoff
 
-Lab 1.1 creates the team and Lab 1.2 creates an **outbound-only** queue. Create a separate inbound queue for the human escalation, using the team that contains your POD agent.
+The human escalation needs a team, an enabled agent, and an inbound queue. Create the team and enable your POD agent first, then create the queue.
+
+???+ webex "Create Team"
+    1. In Collaboration Control Hub, navigate to **Contact Center** → **Teams**.
+    2. Click **Create a team** and fill in the following:
+
+        | Field | Value |
+        |---|---|
+        | **Name** | <copy>`Team<yourpodnumber>`</copy> |
+        | **Parent site** | `Site-1` |
+        | **Team type** | `Agent-based` |
+        | **Multimedia profile** | `Default_Multimedia_Profile` |
+        | **Desktop layout** | `Global Layout` |
+
+    3. Click **Create**.
+
+???+ webex "Enable and Configure the Contact Center Agent"
+    1. In Collaboration Control Hub, navigate to **Contact Center** → **Contact Center Users**.
+    2. Click on the **agent** user that belongs to your POD number and fill in the following:
+
+        | Field | Value |
+        |---|---|
+        | **Contact Center** | `enabled (toggle ON)` |
+        | **Site** | `Site-1` |
+        | **Team** | `Team<yourpodnumber>` |
+        | **Desktop Profile** | `Agent_profile` |
+
+    3. Click **Save**.
 
 ???+ webex "Create the Fraud Queue"
     1. In Collaboration Control Hub, navigate to **Contact Center** > **Queues**.
@@ -101,15 +127,15 @@ Lab 1.1 creates the team and Lab 1.2 creates an **outbound-only** queue. Create 
         | **Routing pattern** | `Longest available` |
 
     3. Under **Call distribution**, click **Create a group**.
-    4. In **Group 1**, select the Lab 1 team that contains your POD agent.
+    4. In **Group 1**, select the `Team<yourpodnumber>` team that contains your POD agent.
     5. Complete the required queue settings, then create the queue.
 
     !!! note "Team Setup"
-        Lab 1.1 creates the team. Before testing this lab, confirm that your POD agent is assigned to that team and is available in Agent Desktop.
+        Before testing this lab, confirm that your POD agent is assigned to that team and is available in Agent Desktop.
 
 ---
 
-## Lab 3.3 - Configure the AI Agent Flow
+## Lab 1.3 - Configure the AI Agent Flow
 
 Make the Main Flow changes first, then configure Real-Time Transcription in **Event Flows** and publish once after the complete update.
 
@@ -186,58 +212,6 @@ Make the Main Flow changes first, then configure Real-Time Transcription in **Ev
             <figcaption>Configuring the escalation path and extracting AI Agent context.</figcaption>
             </figure>
 
-???+ webex "Add the Inbound Test Path"
-    Use the same flow for campaign and inbound calls, so testing does not depend on waiting for Campaign Manager. If the ANI matches the campaign outdial number, the call is outbound and the flow sends the customer's DNIS to Alex. Otherwise, the call is inbound and the flow sends the caller's ANI.
-
-    1. In <copy>`PODXX_AI_Agent_DebtCollection`</copy>, click **Global Flow Properties**.
-    2. Under **Custom Flow Variables**, create this variable:
-
-        | Variable name | Type | Default value |
-        |---|---|---|
-        | `phone_number` | `String` | *(empty)* |
-
-    3. On the canvas, drag a **Condition** node immediately after the **New Contact** start node.
-    4. Rename the node <copy>`Detect_Call_Direction`</copy> and configure this expression:
-
-        <copy>`{{NewContact.ANI=="+17382033500"}}`</copy>
-
-        This is the outdial ANI configured for the campaign. A matching ANI follows the outbound path.
-
-    5. Configure the **True** path for outbound calls:
-
-        - Add a **Set Variable** node and connect it to the **True** output.
-        - Name it <copy>`Set_Outbound_Phone`</copy>.
-        - Set `phone_number` to `{{NewContact.DNIS}}`.
-
-    6. Configure the **False** path for inbound calls:
-
-        ???+ inline end "Inbound Test Flow"
-            <figure markdown>
-            ![Complete inbound test flow](./assets/lab3_inbound_test2.png)
-            <figcaption>Complete inbound and outbound call-direction flow.</figcaption>
-            </figure>
-
-        - Add a **Set Variable** node and connect it to the **False** output.
-        - Name it <copy>`Set_Inbound_Phone`</copy>.
-        - Set the following variables:
-
-            | Variable | Set value |
-            |---|---|
-            | `phone_number` | `{{NewContact.ANI}}` |
-            | `firstName` | First name of your test customer from Lab Prework |
-            | `lastName` | Last name of your test customer from Lab Prework |
-
-    7. Connect both **Set Variable** nodes to the existing **Virtual Agent V2** node (`DebtCollectionAgent`).
-    8. In the **State Event** data for that node, use:
-
-        ```json
-        {
-          "phoneNumber": "{{phone_number}}",
-          "firstName": "{{firstName}}",
-          "lastName": "{{lastName}}"
-        }
-        ```
-
 ???+ webex "Configure Real-Time Transcription"
     Real-Time Transcription requires media streaming to start when the human agent accepts the call.
 
@@ -259,7 +233,7 @@ Make the Main Flow changes first, then configure Real-Time Transcription in **Ev
 
 ---
 
-## Lab 3.4 - Create the Real-Time Assist Skill
+## Lab 1.4 - Create the Real-Time Assist Skill
 
 ???+ webex "Create the Fraud Knowledge Base"
     Create a dedicated Knowledge Base for your RTA skill. A Knowledge Base can be associated with only one AI Assistant skill, so do not select a Knowledge Base already in use by another attendee's skill.
@@ -379,7 +353,7 @@ Make the Main Flow changes first, then configure Real-Time Transcription in **Ev
 
 ---
 
-## Lab 3.5 - Assign the Skill to the Queue
+## Lab 1.5 - Assign the Skill to the Queue
 
 ???+ webex "Assign RTA Skill"
     1. Go to **Collaboration Control Hub** > **Contact Center** > **AI Features**.
@@ -400,7 +374,7 @@ Make the Main Flow changes first, then configure Real-Time Transcription in **Ev
 
 ---
 
-## Lab 3.6 - Create a Custom Generated-Summary Template
+## Lab 1.6 - Create a Custom Generated-Summary Template
 
 Custom Templates let you tailor the post-call summary to the fraud-handoff workflow.
 
@@ -422,25 +396,10 @@ Custom Templates let you tailor the post-call summary to the fraud-handoff workf
 
 ---
 
-## Lab 3.7 - Configure the Pre-Created Inbound Entry Point
-
-Each POD already has an inbound telephony entry point and assigned inbound DN. Do not create a new entry point.
-
-???+ webex "Update the Inbound Entry Point Routing"
-    1. In Collaboration Control Hub, navigate to **Contact Center** > **Channels** > **Entry Points**.
-    2. Find and open your pre-created inbound entry point: <copy>`Inbound_EP_<yourpodnumber>`</copy>.
-    3. In **Routing flow**, replace <copy>`To_be_replaced`</copy> with your published <copy>`PODXX_AI_Agent_DebtCollection`</copy> flow. Select the **Latest** version label.
-    4. Save the entry point.
-
-    !!! important "Keep the Pre-Created Inbound Settings"
-        Do not change the entry point name, inbound DN, channel type, timezone, music on hold, or any other pre-created setting. Only replace the **Routing flow** value.
-
----
-
-## Lab 3.8 - Test RTA
+## Lab 1.7 - Test RTA
 
 ???+ webex "Execute the Test"
-    1. Place a call to the inbound DN already assigned to your POD's entry point, or start the outbound call from Campaign Manager.
+    1. Place a call to the inbound DN assigned to your POD's entry point, from your test customer's phone number.
     2. Complete Alex's authentication flow, then ask to review your recent transactions. When Alex presents them, trigger the escalation path by saying:
 
         <copy>`I don't recognize that transaction.`</copy>
@@ -486,7 +445,6 @@ At this point, you have successfully:
     - [x] Created an RTA skill and configured its fulfillment actions.
 - [x] Assigned the skill to the queue.
 - [x] Created and assigned a custom generated-summary template.
-- [x] Updated the routing flow on the POD-specific pre-created inbound entry point for direct testing.
 - [x] Tested human-agent guidance and the fulfillment actions during the escalation scenario.
 
-**Congratulations!** You have completed the LAB-31207 core journey: native Campaign Manager to AI Agent, with Real-Time Assist for the human handoff.
+**Congratulations!** You have completed the core journey: an inbound call answered by an AI Agent, with Real-Time Assist for the human handoff.

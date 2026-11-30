@@ -1,8 +1,8 @@
-# Lab 2 - AI Agent with MCP
+# Lab 1 - AI Agent with MCP
 
 ## Lab Purpose
 
-In Lab 1, you configured native Campaign Manager to place outbound calls and route live-voice answers into the `PODXX_AI_Agent_DebtCollection` flow. In this lab, you will configure **Alex**, a Webex AI Agent that uses tenant-provisioned **MCP tools** to retrieve customer context, support the debt-resolution conversation, and prepare the call for human escalation when needed.
+In this lab, you will configure **Alex**, a Webex AI Agent that uses tenant-provisioned **MCP tools** to retrieve customer context, support the debt-resolution conversation, and prepare the call for human escalation when needed.
 
 The backend actions are provided by the pre-staged MCP server. You will select available MCP tools in AI Agent Studio rather than building fulfillment flows.
 
@@ -13,10 +13,11 @@ The backend actions are provided by the pre-staged MCP server. You will select a
     - Review the agent prompt, welcome message, and knowledge configuration.
     - Select available MCP tools as AI Agent actions.
     - Validate MCP tool execution in AI Agent Preview.
-    - Connect the outbound campaign flow to Alex using Virtual Agent V2.
+    - Create an inbound flow that routes calls to Alex using Virtual Agent V2.
+    - Place an inbound call to the Contact Center and talk to Alex.
 
 ???+ challenge "Lab Outcome"
-    At the end of Lab 2, an answered outbound campaign call is routed to Alex. Alex can greet the customer by name, use MCP tools to look up account context, and handle the debt-resolution scenario.
+    At the end of Lab 1, an inbound call placed to your POD's Contact Center number is routed to Alex. Alex can greet the customer by name, use MCP tools to look up account context, and handle the debt-resolution scenario.
 
 ---
 
@@ -24,11 +25,11 @@ The backend actions are provided by the pre-staged MCP server. You will select a
 
 In order to complete this lab, you must have:
 
-* [x] Completed [Lab 1 - Native Campaign Manager](lab1_campaign_manager.md).
+* [x] Completed the [Lab Prework](lab-prework.md) (POD assigned and test customer provisioned).
 * [x] Access to **Collaboration Control Hub** and **Webex AI Agent Studio**.
-* [x] MCP Agentic App already provisioned in the Webex tenant (This is preconfigured. You will verify it in Lab 2.3 section)).
-* [x] MCP tools already enabled by the tenant administrator (you will verify this in Lab 2.3 section).
-* [x] Baseline AI Agent import package available (you will import the pre-package AI Agent in Lab 2.1).
+* [x] MCP Agentic App already provisioned in the Webex tenant (This is preconfigured. You will verify it in Lab 1.3 section)).
+* [x] MCP tools already enabled by the tenant administrator (you will verify this in Lab 1.3 section).
+* [x] Baseline AI Agent import package available (you will import the pre-package AI Agent in Lab 1.1).
 
 !!! important "MCP-Backed Actions"
     Backend actions for this lab are exposed as MCP tools. The MCP server has been configured as an Agentic App in the lab Tenant. When you configure Alex, you will select the available MCP tools from the AI Agent Studio.
@@ -43,14 +44,15 @@ In this lab you will perform the following tasks:
 2. Review Alex's profile, instructions, and enable the Knowledge Base.
 3. Select MCP tools as AI Agent actions.
 4. Test Alex in Preview.
-5. Connect Alex to the outbound campaign call flow.
-6. Run the complete outbound test.
+5. Create the inbound flow and connect Alex to it.
+6. Route your POD's inbound entry point to the flow.
+7. Place an inbound call and run the complete test.
 
 ---
 
-## Lab 2.1 - Import the Baseline AI Agent
+## Lab 1.1 - Import the Baseline AI Agent
 
-The fastest path for a 4-hour lab is to import a baseline agent and review the important configuration, instead of building every prompt and action from scratch.
+The fastest path for a short lab is to import a baseline agent and review the important configuration, instead of building every prompt and action from scratch.
 
 ???+ webex "Import Alex"
      
@@ -164,7 +166,7 @@ The fastest path for a 4-hour lab is to import a baseline agent and review the i
 
 ---
 
-## Lab 2.2 - Review Knowledge Configuration
+## Lab 1.2 - Review Knowledge Configuration
 
 RAG (Retrieval-Augmented Generation) ingestion is the process of collecting, structuring, and indexing enterprise data—such as documents, FAQs, or knowledge articles—into a searchable format (typically embeddings in a vector database). This enables AI agents to dynamically retrieve the most relevant information at runtime, grounding their responses in trusted sources and forming the foundation of accurate, up-to-date Knowledge Bases.
 
@@ -212,7 +214,7 @@ In this lab, we will use just *File* ingestion.
 
 ---
 
-## Lab 2.3 - Select MCP Tools as Actions
+## Lab 1.3 - Select MCP Tools as Actions
 
 The LAB_31207_Finance MCP server is already enabled in the shared lab tenant. **You don't need to do any configuration in Collaboration Control Hub**.  The MCP Server exposes a number of tools you will be using as AI Agent actions later on. The next section is **informational** and explains how the MCP server is configured.
 
@@ -324,9 +326,9 @@ The next step in your lab is to select the MCP tools for your AI Agent actions.
 
 ---
 
-## Lab 2.4 - Test Alex in Preview
+## Lab 1.4 - Test Alex in Preview
 
-Before connecting Alex to the campaign and going live, It is essential to validate that Alex follows the programmed logic. For that, you will validate the agent in Preview mode. This lets you troubleshoot prompt or tool issues without waiting for Campaign Manager to dial.
+Before connecting Alex to the inbound flow and going live, It is essential to validate that Alex follows the programmed logic. For that, you will validate the agent in Preview mode. This lets you troubleshoot prompt or tool issues before placing a live call.
 
 
 ???+ webex "Prepare a Test Customer Profile"
@@ -359,7 +361,7 @@ Before connecting Alex to the campaign and going live, It is essential to valida
 ???+ tool "Run the Preview Scenario"
     1. In AI Agent Studio, open `PODXX_Alex`.
     2. Click **Preview**.
-    3. Since Preview does not go through the Outbound Debt Collection flow, the `firstName`, `lastName`, and `phoneNumber` values are not passed to Alex automatically. Provide your name and the phone number from your test profile yourself when Alex asks.
+    3. Since Preview does not go through the inbound call flow, the `firstName`, `lastName`, and `phoneNumber` values are not passed to Alex automatically. Provide your name and the phone number from your test profile yourself when Alex asks.
     4. Try asking about your balance **before** authenticating — Alex should decline and ask you to verify your identity first.
     5. Complete authentication. Alex will challenge you with 2 of the 4 digits from the PIN in your test profile (`authenticate_user`).
     6. Confirm Alex reports your balance and maturity date, and offers to take a payment (`fetch_balance`):
@@ -408,7 +410,7 @@ Before connecting Alex to the campaign and going live, It is essential to valida
     - **No MCP tools are visible**: Confirm the Agentic App is allowed and tools are enabled for the organization.
 
 !!! important "Publish Your AI Agent"
-    Once you've validated the full scenario above, publish Alex so it can be used by the outbound flow in the next section.
+    Once you've validated the full scenario above, publish Alex so it can be used by the inbound flow in the next section.
 
     1. In the AI Agent configuration page, click **Publish** at the top-right corner.
     2. Provide a publishing comment in the dialog and click **Publish**.
@@ -418,29 +420,36 @@ Before connecting Alex to the campaign and going live, It is essential to valida
 
 ---
 
-## Lab 2.5 - Connect the AI Agent to the Outbound Call
+## Lab 1.5 - Connect the AI Agent to the Inbound Call
 
-At the end of Lab 1, the outbound call routes to the `PODXX_AI_Agent_DebtCollection` flow, which currently plays just a temporary completion message. You will now modify that flow to route the call to Alex, your AI Agent.
+Customers reach Alex by calling the Contact Center. You will create a flow that identifies the caller, passes the customer context to Alex, and then route your POD's inbound entry point to that flow.
 
-???+  "Initial flow"
-    <figure markdown>
-    ![initial flow](./assets/lab2_p25_img1.png)
-    </figure> 
-
-???+ webex "Deliver the Outbound Call to Alex"
-
-    ???+ inline vidcast "Connect Alex to the Outbound Call"
-        <video controls width="600">
-        <source src="/wxcc_lab/assets/lab2_p25_vid1.mp4" type="video/mp4">
-        </video>
-        <p><a href="/wxcc_lab/assets/lab2_p25_vid1.mp4" target="_blank" rel="noopener">Open video in new tab</a></p>
+???+ webex "Create the Inbound Flow"
 
     1. Go to **Collaboration Control Hub** > **Contact Center** > **Flows**.
-    2. Open the <copy>`PODXX_AI_Agent_DebtCollection`</copy> flow.
-    3. Enable editing with the top bar **Edit** toggle.
-    4. Delete the temporary **EndOfLab1** Play Message node from Lab 1.
-    5. Drag a **Virtual Agent V2** node onto the canvas.
-    6. Connect the **NewContact** node to **Virtual Agent V2**.
+    2. Click **Manage Flows** > **Create Flows**, select **Flow** and **Start from scratch**, and click **Next**.
+    3. Name the flow <copy>`PODXX_AI_Agent_DebtCollection`</copy> and select **Voice** as the channel type.
+    4. In the **Global Flow Properties** panel:
+
+        - Under **Global Variables**, click **Add global variables** and add both `firstName` and `lastName`.
+        - Under **Custom Flow Variables**, create this variable:
+
+            | Variable name | Type | Default value |
+            |---|---|---|
+            | `phone_number` | `String` | *(empty)* |
+
+    5. Drag a **Set Variable** node onto the canvas and connect it to the **NewContact** start node. Name it <copy>`Set_Inbound_Phone`</copy> and set:
+
+        | Variable | Set value |
+        |---|---|
+        | `phone_number` | `{{NewContact.ANI}}` |
+        | `firstName` | First name of your test customer from Lab Prework |
+        | `lastName` | Last name of your test customer from Lab Prework |
+
+        ???+ note
+            The caller's phone number is used as the customer identifier, so call from the phone number registered for your test customer in the Lab Prework. If you call from a different device, provide your test profile details when Alex asks.
+
+    6. Drag a **Virtual Agent V2** node onto the canvas and connect **Set_Inbound_Phone** to it.
     7. Configure the **Virtual Agent V2** node:
 
         | Field | Value |
@@ -455,76 +464,81 @@ At the end of Lab 1, the outbound call routes to the `PODXX_AI_Agent_DebtCollect
 
         ```json
         {
-            "phoneNumber": "{{NewContact.DNIS}}",
+            "phoneNumber": "{{phone_number}}",
             "firstName": "{{firstName}}",
             "lastName": "{{lastName}}"
         }
         ```
 
         ???+ tip
-            The variables **firstName** and **lastName** on the right are defined as Global Variables and its value is assigned in the outbound campaign from the contact list and mapped from the *Outbound_DebtCollection* flow to this flow. 
-
             The variables **phoneNumber**, **firstName** and **lastName** on the left must be the same variables you have used in your AI Agent configuration (in the welcome message, the description or the activities).
 
     9. In the *Decryption Settings*, set the **Enable decryption** slider to ease troubleshooting during debugging. Make sure the **enable decryption** slider is set in the **Global Flow Properties** panel also.
-    9. Connect the **Handled** outcome to **End Flow**.
-    8. The *Escalated* outcome will be covered in Lab 3, where we will connect the AI Agent to a queue that routes the call to a human agent. For now, to allow you to test the end-to-end scenario, we will simply play a message: 
+    10. Drag an **End Flow** node and connect the **Handled** outcome to it.
+    11. The *Escalated* outcome will be covered in Lab 2, where we will connect the AI Agent to a queue that routes the call to a human agent. For now, to allow you to test the end-to-end scenario, we will simply play a message:
 
-        - Drag an drop a **Play Message** node to the right of the **Virtual Agent** node and, from the *Escalated* outlet of the **Virtual Agent** node, connect both together . 
-        - Click on the **Play Message** node to edit its properties in the activity settings panel. 
-        - Give it a name and a description. 
-        - Under **Prompt** section, set the *Enable Text-to-Speech* slider. 
+        - Drag and drop a **Play Message** node to the right of the **Virtual Agent** node and connect it to the *Escalated* outlet of the **Virtual Agent** node.
+        - Click on the **Play Message** node to edit its properties in the activity settings panel.
+        - Give it a name and a description.
+        - Under **Prompt** section, set the *Enable Text-to-Speech* slider.
         - Under **Connector** select the *Cisco Cloud Text-to-Speech*
-        - Click the *Add Text-to-Speech Message* button and provide your temporary message: 
-        
-        <copy>`Your call will be sent to a human expert once you complete your Lab 3`</copy>
+        - Click the *Add Text-to-Speech Message* button and provide your temporary message:
 
-        - make sure you delete the unused *Audio File* option above.
+        <copy>`Your call will be sent to a human expert once you complete your Lab 2`</copy>
 
-    9. Connect te outlet of the **Play Message** node to the **EndFlow** node. 
+        - Make sure you delete the unused *Audio File* option above.
 
-    9. To complete the handling of the Virtual Agent outcomes, we will also play an error message in case of error and will leave the call to be escalated to the human agent. 
+    12. Connect the outlet of the **Play Message** node to the **End Flow** node.
+    13. To complete the handling of the Virtual Agent outcomes, we will also play an error message in case of error and will leave the call to be escalated to the human agent.
 
-        - Drag and drop a **Play Message** node to the right of the **Virtual Agent** node and connect both together from the *Errored* outlet of the **Virtual Agent** node. 
-        - Click on the **Play Message** node. You can give it a name and a description. 
-        - Under **Prompt** section, set the *Enable Text-to-Speech* slider. 
+        - Drag and drop a **Play Message** node to the right of the **Virtual Agent** node and connect it to the *Errored* outlet of the **Virtual Agent** node.
+        - Click on the **Play Message** node. You can give it a name and a description.
+        - Under **Prompt** section, set the *Enable Text-to-Speech* slider.
         - Under **Connector** select the *Cisco Cloud Text-to-Speech*
-        - Click the *Add Text-to-Speech Message* button and provide your temporary message: 
-    
+        - Click the *Add Text-to-Speech Message* button and provide your temporary message:
+
         <copy>`We are experiencing some system errors. Please wait while I transfer you to an agent`</copy>
 
         - Delete the *Audio File* option above.
 
-    10. Connect the outlet of the **Play Message** error node to the inlet of the escalation **Play Message** node. 
+    14. Connect the outlet of the error **Play Message** node to the inlet of the escalation **Play Message** node.
+    15. Enable the **Validation** check with the slider in the bottom right of the editor to validate the flow and if there are no errors, click **[Publish Flow]** to publish it (select **Latest** as the version label).
 
-    11. Enable the **Validation** check with the slider in the bottom right of the editor to validate the flow and if there are no errors, click **[Publish Flow]** to publish it. 
+???+ webex "Route the Inbound Entry Point to the Flow"
 
+    Each POD already has an inbound telephony entry point and assigned inbound DN. Do not create a new entry point.
 
-    Your AI Agent is now operational to work in an outbound Campaign!
+    1. In Collaboration Control Hub, navigate to **Contact Center** > **Channels** > **Entry Points**.
+    2. Find and open your pre-created inbound entry point: <copy>`Inbound_EP_<yourpodnumber>`</copy>.
+    3. In **Routing flow**, replace <copy>`To_be_replaced`</copy> with your published <copy>`PODXX_AI_Agent_DebtCollection`</copy> flow. Select the **Latest** version label.
+    4. Save the entry point.
+
+    !!! important "Keep the Pre-Created Inbound Settings"
+        Do not change the entry point name, inbound DN, channel type, timezone, music on hold, or any other pre-created setting. Only replace the **Routing flow** value.
+
+    Your AI Agent is now ready to answer inbound calls!
 
 
 ---
 
-## Lab 2.6 - Test the Complete Scenario
+## Lab 1.6 - Test the Complete Scenario
 
-???+ webex "Run the Outbound Test"
-    
+???+ webex "Place the Inbound Test Call"
+
     You can now run the complete scenario. Follow the below steps.
 
-    1. In Campaign Manager, upload a contact list with your test customer's `firstName`, `lastName`, and `phoneNumber`.
-    2. Wait for the contact list to become active.
-    3. When the Campaign Manager launches the outbound call, answer the call in your device (or in your customer's webex app if you don't have an US mobile number).
-    4. Confirm Alex greets the customer by name.
-    5. Complete the authentication and debt-collection process.
-    5. Try querying Alex about your products.
-    6. Ask a transaction or dispute question to confirm Alex uses the relevant MCP tool or prepares escalation context.
+    1. Call the inbound DN assigned to your POD's entry point (shown in the Lab Prework page) from your test customer's phone number, or from your customer's Webex app if you don't have a US mobile number.
+    2. Confirm Alex greets the customer by name.
+    3. Complete the authentication and debt-collection process.
+    4. Try querying Alex about your products.
+    5. Ask a transaction or dispute question to confirm Alex uses the relevant MCP tool or prepares escalation context.
 
 ???+ Warning
 
     As the room environment may be noisy, please avoid using speaker mode for your calls to avoid unintended responses. 
 
-!!! warning
-    Campaign Manager can take 2-5 minutes to generate the call after the contact list is active. Use Preview tool for troubleshooting the AI Agent behavior and use the live call only for final validation.
+!!! tip
+    Use the Preview tool for troubleshooting the AI Agent behavior and use the live call only for final validation.
 
 ---
 
@@ -543,15 +557,15 @@ Click on the individual session for a detailed view of the content. If the sessi
 ---
 ## Lab Completion
 
-At this point, you have built a **Proactive Front Door** that:
+At this point, you have built an **AI-powered Front Door** that:
 
 - [x] Uses a Debt Collection AI Agent
-- [x] Proactively identifies debt maturity and contact the customer
+- [x] Answers inbound customer calls and identifies the customer
 - [x] Automates debt payment
 - [x] Resolves customer enquiries
 - [x] Identify fraud situations and escalates to a Human Agent
 
-**Congratulations!** You now have a fully operational **Proactive Debt Collection** service in place.
-You have successfully completed Lab 2. You are now ready to move on to the next Lab.
+**Congratulations!** You now have a fully operational **Debt Collection** AI Agent answering inbound calls.
+You have successfully completed Lab 1. You are now ready to move on to the next Lab.
 
-[Next Lab: Lab 3 - Real-Time Assist](./lab3_human_ai_assist.md){ .md-button .md-button--primary }
+[Next Lab: Lab 2 - Real-Time Assist](./lab3_human_ai_assist.md){ .md-button .md-button--primary }
