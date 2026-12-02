@@ -15,7 +15,7 @@ if [ -z "${WEBEX_TOKEN:-}" ]; then
 fi
 
 echo "{"
-for i in $(seq 1 10); do
+for i in $(seq 1 20); do
   email="customer${i}@wxone.wbx.ai"
   number=$(curl -s "https://webexapis.com/v1/people?email=${email}&callingData=true" \
     -H "Authorization: Bearer ${WEBEX_TOKEN}" \
@@ -35,7 +35,7 @@ except Exception:
     print("")
 ')
   comma=","
-  if [ "$i" -eq 10 ]; then comma=""; fi
+  if [ "$i" -eq 20 ]; then comma=""; fi
   if [ -z "$number" ]; then
     echo "  Could not find a number for ${email} — skipping (check the token/email/org)." >&2
     continue
